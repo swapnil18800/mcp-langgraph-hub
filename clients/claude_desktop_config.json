@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "sahyog-knowledge": {
+      "command": "/Users/swapnilpadhi/Documents/GitHub/fde/mcp-langgraph-hub/.venv/bin/python",
+      "args": ["/Users/swapnilpadhi/Documents/GitHub/fde/mcp-langgraph-hub/servers/knowledge_server.py"]
+    },
+    "sahyog-clinical": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://127.0.0.1:8103/mcp", "--header", "Authorization:Bearer demo-dr-meera"]
+    },
+    "sahyog-records": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "http://127.0.0.1:8102/mcp", "--header", "Authorization:Bearer demo-dr-meera"]
+    }
+  }
+}
