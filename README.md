@@ -3,6 +3,11 @@
 Several MCP servers, one LangGraph supervisor, and several clients, built on a
 Sahyog Care-style domain (doctors, slots, records, consultations). All data is synthetic.
 
+This is a standalone Python project with its own `pyproject.toml`, virtualenv and SQLite
+demo database. The same code is also in the
+[sahyog-care](https://github.com/swapnil18800/sahyog-care) repo under `mcp/`; it does not
+yet call that app's services (see "Taking this into Sahyog Care" below).
+
 ```
  Clients                         Agent host (LangGraph)                    MCP servers
 ┌────────────────────┐   ┌──────────────────────────────────────┐   ┌──────────────────────────┐
@@ -28,7 +33,7 @@ Sahyog Care-style domain (doctors, slots, records, consultations). All data is s
 ## Quick start
 
 ```bash
-cd mcp-langgraph-hub
+cd mcp-langgraph-hub            # or mcp/ inside the sahyog-care repo
 uv sync --all-extras
 cp .env.example .env            # add OPENROUTER_API_KEY
 ```
@@ -73,6 +78,7 @@ curl -s localhost:8000/chat/resume -H 'Authorization: Bearer demo-arjun' \
 
 `clients/claude_code.mcp.json` and `clients/claude_desktop_config.json` connect Claude Code or
 Claude Desktop straight to the servers (Desktop reaches the HTTP servers through `mcp-remote`).
+Replace `/ABSOLUTE/PATH/TO/mcp-langgraph-hub` in them with this folder's full path.
 
 ## Choosing a model
 
@@ -143,10 +149,12 @@ evals/ scripts/        scenarios, model comparison, server launcher
 
 ## Taking this into Sahyog Care
 
-1. Point the services in `common/care/` at Sahyog's `api/app/services/*` (or call those
-   directly), so MCP and the REST API share one set of rules, as Sahyog's `AGENTS.md` requires.
+Paths below are in the sahyog-care repo (`../` from its `mcp/` folder).
+
+1. Point the services in `common/care/` at the app's `api/app/services/*` (or call those
+   directly), so MCP and the REST API share one set of rules, as its `AGENTS.md` requires.
 2. Replace `common/actors.resolve()` with Supabase token verification and the `care.actors` lookup.
-3. Route model calls through Sahyog's `ai/gateway.py` (budget admission and the
+3. Route model calls through `api/app/ai/gateway.py` (budget admission and the
    `ai_attempts` ledger) instead of calling OpenRouter directly.
 4. Keep Mia's safety node in front and keep LangSmith callbacks off for real data.
 5. Swap `InMemorySaver` for the Postgres checkpointer, and add per-user rate limits on the servers.

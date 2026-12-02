@@ -12,8 +12,8 @@
     },
     "sahyog-knowledge": {
       "type": "stdio",
-      "command": "/Users/swapnilpadhi/Documents/GitHub/fde/mcp-langgraph-hub/.venv/bin/python",
-      "args": ["/Users/swapnilpadhi/Documents/GitHub/fde/mcp-langgraph-hub/servers/knowledge_server.py"]
+      "command": "/ABSOLUTE/PATH/TO/mcp-langgraph-hub/.venv/bin/python",
+      "args": ["/ABSOLUTE/PATH/TO/mcp-langgraph-hub/servers/knowledge_server.py"]
     }
   }
 }
